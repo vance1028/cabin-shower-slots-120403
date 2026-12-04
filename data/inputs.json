@@ -1,0 +1,143 @@
+{
+  "suites": [
+    {
+      "id": "A",
+      "meter": "m1",
+      "mode": "counter",
+      "pulseMl": 10,
+      "cleanMinMl": 800,
+      "emptySec": 40
+    },
+    {
+      "id": "B",
+      "meter": "m2",
+      "mode": "split",
+      "cleanMinMl": 650,
+      "emptySec": 35
+    }
+  ],
+  "plant": {
+    "tankMl": 12100,
+    "hotMl": 6300,
+    "heatCurve": [
+      {
+        "start": 0,
+        "finish": 480,
+        "mlPerSec": 8
+      },
+      {
+        "start": 480,
+        "finish": 600,
+        "mlPerSec": 3
+      }
+    ]
+  },
+  "bookings": [
+    {
+      "id": "S50",
+      "suites": [
+        "A",
+        "B"
+      ],
+      "window": [
+        120,
+        300
+      ],
+      "minimumMl": 3900,
+      "hotMinimumMl": 2500,
+      "moveWithin": [
+        130,
+        270
+      ]
+    },
+    {
+      "id": "S51",
+      "suites": [
+        "B"
+      ],
+      "window": [
+        270,
+        420
+      ],
+      "minimumMl": 4300,
+      "hotMinimumMl": 2600,
+      "moveWithin": [
+        280,
+        365
+      ]
+    },
+    {
+      "id": "S52",
+      "suites": [
+        "A",
+        "B"
+      ],
+      "window": [
+        320,
+        470
+      ],
+      "minimumMl": 4200,
+      "hotMinimumMl": 2900,
+      "moveWithin": [
+        325,
+        390
+      ]
+    }
+  ],
+  "door": [
+    {
+      "suite": "A",
+      "at": 131,
+      "proof": "S50",
+      "state": "occupied"
+    },
+    {
+      "suite": "A",
+      "at": 180,
+      "proof": "S50",
+      "state": "empty"
+    },
+    {
+      "suite": "A",
+      "at": 243,
+      "proof": "CL4",
+      "state": "flush-open"
+    }
+  ],
+  "counters": [
+    {
+      "meter": "m1",
+      "boot": "p4",
+      "seq": 13,
+      "at": 150,
+      "reading": 65480
+    },
+    {
+      "meter": "m1",
+      "boot": "p4",
+      "seq": 14,
+      "at": 189,
+      "reading": 26,
+      "receiveAt": 284
+    },
+    {
+      "meter": "m1",
+      "boot": "p5",
+      "seq": 1,
+      "at": 254,
+      "reading": 15
+    }
+  ],
+  "segments": [
+    {
+      "meter": "m2",
+      "boot": "t2",
+      "seq": 38,
+      "suite": "B",
+      "proof": "CL5",
+      "amountMl": 690,
+      "from": 201,
+      "to": 220
+    }
+  ]
+}
