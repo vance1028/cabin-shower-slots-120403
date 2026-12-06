@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>客舱双套间淋浴 · 服务台仿真</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">🚿</span>
+      <div>
+        <h1>机上预约淋浴 · 客舱服务台</h1>
+        <p class="sub">双套间 · 共享水量与热水准备 · 新旧计量回报对照（本地仿真，虚拟秒轴）</p>
+      </div>
+    </div>
+    <div class="clock-box">
+      <div class="clock" id="clock">t=0s</div>
+      <div class="clock-ctl">
+        <input id="tickInput" type="number" placeholder="推进到秒" min="0" />
+        <button id="tickBtn" class="btn">推进时钟</button>
+        <label class="auto"><input type="checkbox" id="autoRefresh" checked /> 自动刷新</label>
+        <span class="health" id="health"><i></i>连接中</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="resource-grid" id="resourceGrid"></section>
+
+    <section class="suites" id="suiteGrid"></section>
+
+    <section class="panels">
+      <div class="panel wide">
+        <div class="panel-head">
+          <h2>旅客预约</h2>
+          <button class="btn primary" id="newBookingBtn">＋ 办理新预约</button>
+        </div>
+        <div id="bookingForm" class="form-card hidden">
+          <div class="form-row">
+            <label>预约号<input id="fId" placeholder="S56" /></label>
+            <label>旅客<input id="fGuest" placeholder="旅客称呼" /></label>
+            <label>时段起(s)<input id="fW0" type="number" value="420" /></label>
+            <label>时段止(s)<input id="fW1" type="number" value="580" /></label>
+          </div>
+          <div class="form-row">
+            <label class="chk"><input type="checkbox" id="fSA" checked /> 接受 A（旧计量 m1）</label>
+            <label class="chk"><input type="checkbox" id="fSB" checked /> 接受 B（新分段 m2）</label>
+            <label>最低总水 mL<input id="fMin" type="number" value="2600" /></label>
+            <label>最低热水 mL<input id="fHot" type="number" value="1500" /></label>
+          </div>
+          <div class="form-row">
+            <label>可改动起(s)<input id="fM0" type="number" value="425" /></label>
+            <label>可改动止(s)<input id="fM1" type="number" value="520" /></label>
+            <button class="btn primary" id="createBookingBtn">登记预约</button>
+            <button class="btn" id="cancelBookingFormBtn">取消</button>
+          </div>
+        </div>
+        <div id="bookingList" class="card-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>清洁终端</h2></div>
+        <div class="form-card">
+          <div class="form-row wrap">
+            <label>工单号<input id="cId" placeholder="CL8" /></label>
+            <label>套间
+              <select id="cSuite"><option value="A">A（旧计量）</option><option value="B">B（新分段）</option></select>
+            </label>
+            <label>清洁人<input id="cCleaner" value="C3" /></label>
+            <label>班次<input id="cShift" value="D1" /></label>
+            <button class="btn primary" id="beginCleanBtn">开始清洁</button>
+          </div>
+        </div>
+        <div id="cleaningList" class="card-list"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>设备事件链</h2><span class="muted" id="eventCount"></span></div>
+      <div id="eventLog" class="event-log"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <div id="assessmentModal" class="modal hidden"><div class="modal-card" id="assessmentCard"></div></div>
+
+  <footer class="footer">
+    角色终端：<code>npm run desk -- state</code> · <code>npm run clean -- list</code> · <code>npm run device -- seed data/inputs.json</code> · 完整演练 <code>npm run drill</code>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

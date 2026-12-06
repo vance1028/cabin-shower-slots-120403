@@ -7,8 +7,13 @@
     "node": ">=22.14.0 <23"
   },
   "scripts": {
-    "build": "node --check scripts/catalog.mjs",
+    "build": "node --check scripts/catalog.mjs && node --check src/metering.mjs && node --check src/engine.mjs && node --check src/server.mjs && node --check src/client.mjs && node --check bin/desk.mjs && node --check bin/clean-terminal.mjs && node --check bin/device-sim.mjs && node --check bin/drill.mjs && node --check scenarios/workshop.mjs",
     "inspect": "node scripts/catalog.mjs",
+    "start": "node src/server.mjs",
+    "desk": "node bin/desk.mjs",
+    "clean": "node bin/clean-terminal.mjs",
+    "device": "node bin/device-sim.mjs",
+    "drill": "node bin/drill.mjs",
     "test": "node --test"
   }
 }
